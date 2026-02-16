@@ -71,11 +71,16 @@ randomWords.forEach((word) => {
 
 // Ảnh dùng cho hiệu ứng nổ (hiển thị hình ảnh ngẫu nhiên tại điểm nổ)
 const imageSources = [
-	"./images/image1.jpeg",
-	"./images/image2.jpeg",
-	"./images/image3.jpeg",
-	"./images/image4.jpeg",
-	"./images/image5.jpeg",
+	"./images/image1.png",
+	"./images/image2.png",
+	"./images/image3.png",
+	"./images/image4.png",
+	"./images/image5.png",
+	"./images/image6.png",
+	"./images/image7.png",
+	"./images/image8.png",
+	"./images/image9.png",
+	"./images/image10.png",
 ];
 const loadedImages = [];
 const imageBursts = [];
@@ -111,11 +116,11 @@ function addImageBurst(x, y, baseSize = 200) {
 	const size = adjustedBaseSize * (0.6 + Math.random() * 0.8);
 	
 	// Random: một số sẽ rơi xuống, một số sẽ biến mất ngay
-	const willFall = Math.random() < 0.6; // 60% sẽ rơi xuống, 40% biến mất ngay
+	const willFall = Math.random() < 0.6; // 70% sẽ rơi xuống, 30% biến mất ngay
 	
 	let life, speedX, speedY;
 	if (willFall) {
-		// Ảnh sẽ rơi xuống trong 3 giây
+		// Ảnh sẽ rơi xuống trong 5 giây
 		life = 3000;
 		// Giảm tốc độ rơi trên mobile để mượt hơn
 		const speedMultiplier = isMobile ? 0.7 : 1;
@@ -545,13 +550,13 @@ store.subscribe(handleStateChange);
 
 // Mảng câu chúc màu hồng
 const WISH_MESSAGES = [
-	"Năm mới an khang thịnh vượng",
-	"Năm mới bình an",
-	"Chúc mọi điều ước của em đều trở thành hiện thực ✨",
-	"Chúc gia đình em luôn bình an và hạnh phúc ❤️",
-	"Chúc em luôn khỏe mạnh và tràn đầy năng lượng 💪",
-	"Chúc công việc thuận lợi, thăng tiến không ngừng 🚀",
-	"Chúc em luôn mỉm cười và yêu đời mỗi ngày 😊",
+	"Năm mới chúc em bé anh ngày càng xinh gái",
+	"Năm mới chúc em bình an bên gia đình có thật nhiều sức khỏe",
+	"Chúc mọi điều ước của em đều trở thành hiện thực✨",
+	"Chúc em luôn hạnh phúc cùng gia đình và khi bên anh❤️",
+	"Chúc em luôn thành công trong học tập , cuộc sống💪",
+	"Chúc em không còn gặp xui xẻo , buồn bả trong năm nay🚀",
+	"Chúc em luôn hạnh phúc khi yêu anh và đồng hành tiếp tục cùng anh 😊",
 	"Chúc em gặp nhiều may mắn và niềm vui 🎉",
 ];
 
@@ -3240,9 +3245,36 @@ if (IS_HEADER) {
 
 		// 在 soundManager 加载完毕后调用 init
 		Promise.all(promises).then(init, (reason) => {
-			console.log("资源文件加载失败");
-			init();
-			return Promise.reject(reason);
-		});
+    console.log("Không thể tải các âm thanh hiệu ứng, nhưng vẫn chạy nhạc!");
+    init(); // Vẫn gọi init() để chạy trang web
+});
 	}, 0);
 }
+document.addEventListener("DOMContentLoaded", function() {
+    // 1. Khởi tạo nhạc với đường dẫn đúng
+    var audio = new Audio('audio/phaohoa.mp3');
+    audio.loop = true;
+    audio.volume = 0.5;
+
+    // 2. Tạo một nút bấm HTML để người dùng tương tác
+    var btn = document.createElement("button");
+    btn.innerHTML = "Bật nhạc";
+    btn.style.position = "absolute";
+    btn.style.top = "50%";
+    btn.style.left = "50%";
+    btn.style.transform = "translate(-50%, -50%)";
+    btn.style.zIndex = "1000";
+    btn.style.padding = "10px 20px";
+    btn.style.fontSize = "18px";
+    btn.style.cursor = "pointer";
+    document.body.appendChild(btn);
+
+    // 3. Khi người dùng bấm nút, phát nhạc
+    btn.addEventListener('click', function() {
+        audio.play().catch(function(error) {
+            console.log("Trình duyệt chặn tự động phát nhạc: " + error);
+        });
+        // Ẩn nút bấm sau khi đã click
+        btn.style.display = 'none';
+    });
+});
